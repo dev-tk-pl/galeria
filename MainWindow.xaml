@@ -435,9 +435,10 @@
 
         <!-- Ustawienia (jak settings-dialog w PWA) -->
         <ContentDialog x:Name="OknoUstawien" CloseButtonText="Gotowe" DefaultButton="Close">
-            <!-- Wersja w tytule: zawsze widoczna, nawet gdy treść trzeba przewijać -->
+            <!-- Wersja w tytule: zawsze widoczna, nawet gdy treść trzeba przewijać.
+                 498 = maks. szerokość okna 548 − ramka 2×1 − margines 2×24; przy 500 ucinało ostatnią cyfrę -->
             <ContentDialog.Title>
-                <Grid Width="500">
+                <Grid Width="498">
                     <TextBlock Text="Ustawienia" />
                     <TextBlock x:Name="WersjaAplikacji" HorizontalAlignment="Right" VerticalAlignment="Center"
                                Style="{StaticResource CaptionTextBlockStyle}"
