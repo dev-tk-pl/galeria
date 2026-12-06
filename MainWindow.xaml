@@ -434,7 +434,16 @@
         </Grid>
 
         <!-- Ustawienia (jak settings-dialog w PWA) -->
-        <ContentDialog x:Name="OknoUstawien" Title="Ustawienia" CloseButtonText="Gotowe" DefaultButton="Close">
+        <ContentDialog x:Name="OknoUstawien" CloseButtonText="Gotowe" DefaultButton="Close">
+            <!-- Wersja w tytule: zawsze widoczna, nawet gdy treść trzeba przewijać -->
+            <ContentDialog.Title>
+                <Grid Width="500">
+                    <TextBlock Text="Ustawienia" />
+                    <TextBlock x:Name="WersjaAplikacji" HorizontalAlignment="Right" VerticalAlignment="Center"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                </Grid>
+            </ContentDialog.Title>
             <StackPanel Spacing="24" Width="500">
                 <StackPanel Spacing="8">
                     <TextBlock Text="Wygląd aplikacji" Style="{StaticResource BodyStrongTextBlockStyle}" />
@@ -519,15 +528,11 @@
                     <ToggleSwitch x:Name="PrzelacznikAktualizacji" OnContent="Instaluj automatycznie" OffContent="Tylko informuj" />
                 </StackPanel>
 
-                <Grid>
-                    <StackPanel Orientation="Horizontal" Spacing="7">
-                        <Ellipse Width="7" Height="7" Fill="{ThemeResource SystemFillColorSuccessBrush}" VerticalAlignment="Center" />
-                        <TextBlock Text="Zdjęcia pozostają na Twoim urządzeniu" Style="{StaticResource CaptionTextBlockStyle}"
-                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
-                    </StackPanel>
-                    <TextBlock x:Name="WersjaAplikacji" HorizontalAlignment="Right" Style="{StaticResource CaptionTextBlockStyle}"
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <Ellipse Width="7" Height="7" Fill="{ThemeResource SystemFillColorSuccessBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text="Zdjęcia pozostają na Twoim urządzeniu" Style="{StaticResource CaptionTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
-                </Grid>
+                </StackPanel>
             </StackPanel>
         </ContentDialog>
 
